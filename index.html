@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lukas – Nein sagen lernen</title>
+  <style>
+    :root {
+      --blue-900: #003057;
+      --blue-700: #005a8b;
+      --blue-500: #0073a8;
+      --teal-600: #1f8a8a;
+      --teal-100: #e7f5f4;
+      --gray-50: #f7fafc;
+      --gray-100: #edf2f7;
+      --gray-300: #cbd5e0;
+      --gray-700: #2d3748;
+      --green-600: #2f855a;
+      --red-600: #c53030;
+      --orange-500: #dd6b20;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 48, 87, 0.14);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f4f9fc 0%, #ffffff 48%, #f4f9fc 100%);
+      color: var(--gray-700);
+    }
+
+    header {
+      background: radial-gradient(circle at 80% 20%, #2e86b8 0%, var(--blue-900) 55%, #001f3b 100%);
+      color: white;
+      padding: 42px 20px 34px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -45px;
+      height: 90px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 50% 50% 0 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    header p {
+      margin: 12px auto 0;
+      max-width: 760px;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: -18px auto 60px;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid rgba(0, 90, 139, 0.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 18px;
+      align-items: center;
+      max-width: 820px;
+      margin: 0 auto 22px;
+    }
+
+    .icon-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-700), var(--teal-600));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 38px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: var(--blue-900);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      color: var(--blue-900);
+      font-size: 1.12rem;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .temptations {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .temptation {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-300);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+      min-height: 150px;
+    }
+
+    .temptation:hover,
+    .temptation.active {
+      transform: translateY(-3px);
+      border-color: var(--blue-500);
+      background: #eef8ff;
+      box-shadow: 0 8px 20px rgba(0, 90, 139, 0.12);
+    }
+
+    .temptation .emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .panel {
+      margin-top: 16px;
+      background: var(--teal-100);
+      border-left: 6px solid var(--teal-600);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: none;
+      line-height: 1.55;
+    }
+
+    .panel.show { display: block; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .step {
+      position: relative;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid var(--gray-300);
+      padding: 54px 16px 18px;
+      min-height: 230px;
+      transition: 0.18s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 48, 87, 0.1);
+      border-color: var(--blue-500);
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue-900);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .step .big {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .step p,
+    .mini p,
+    .verse p { line-height: 1.5; }
+
+    .willpower {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .mini {
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-300);
+    }
+
+    .mini strong {
+      display: block;
+      color: var(--blue-900);
+      margin-bottom: 6px;
+    }
+
+    .verses {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .verse {
+      border: 1px solid var(--gray-300);
+      border-radius: 16px;
+      background: #fff;
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .verse:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-500);
+    }
+
+    .verse .full {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--gray-300);
+      display: none;
+      color: #1a202c;
+    }
+
+    .verse.open .full { display: block; }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-300);
+      line-height: 1.4;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue-700);
+      margin-top: 1px;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+      background: var(--gray-100);
+      border-radius: 999px;
+      height: 16px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-700), var(--teal-600));
+      transition: width 0.2s ease;
+    }
+
+    .phrase-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .phrase {
+      border: 1px solid var(--gray-300);
+      background: var(--gray-50);
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 700;
+      color: var(--blue-900);
+    }
+
+    .mantra {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+      color: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      font-size: clamp(1.2rem, 2.6vw, 2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .small-note {
+      color: #4a5568;
+      font-size: 0.93rem;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    button {
+      border: 0;
+      background: var(--blue-900);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    button:hover { background: var(--blue-700); transform: translateY(-1px); }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .temptations, .steps, .willpower, .verses { grid-template-columns: 1fr 1fr; }
+      .checklist, .phrase-box { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-card { grid-template-columns: 1fr; text-align: center; }
+      .icon-circle { margin: 0 auto; }
+      .temptations, .steps, .willpower, .verses { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lukas – Nein sagen lernen</h1>
+    <p>Kurzstrategie auf Basis der Bibel und jw.org</p>
+  </header>
+
+  <main>
+    <section class="card hero-card">
+      <div class="icon-circle">?</div>
+      <div>
+        <h2>Der Kernkonflikt</h2>
+        <p class="lead">Ich möchte das Richtige tun, aber manches fühlt sich noch anziehend an. Ziel ist nicht nur, Versuchungen zu unterdrücken, sondern sie klarer als Falle zu erkennen und das Richtige wertvoller zu machen.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Wozu Lukas Nein sagen will</h2>
+      <div class="temptations" id="temptations">
+        <div class="temptation" data-target="girls"><span class="emoji">💬</span><strong>Mädchen / moralische Versuchungen</strong></div>
+        <div class="temptation" data-target="smoking"><span class="emoji">🚭</span><strong>Rauchen</strong></div>
+        <div class="temptation" data-target="alcohol"><span class="emoji">🍺</span><strong>Alkohol</strong></div>
+        <div class="temptation" data-target="party"><span class="emoji">🎉</span><strong>Feiern mit weltlichen Freunden</strong></div>
+      </div>
+      <div class="panel" id="girls"><strong>Gedanke:</strong> Nicht diskutieren, nicht testen, nicht allein in riskanten Situationen bleiben. Wie Joseph: rechtzeitig Abstand nehmen.</div>
+      <div class="panel" id="smoking"><strong>Gedanke:</strong> Nicht anfangen, nicht „nur einmal“ probieren, nicht über Gruppendruck definieren lassen. Sauberkeit und Freiheit schützen.</div>
+      <div class="panel" id="alcohol"><strong>Gedanke:</strong> Nicht in Trinksituationen gehen, in denen Betrinken normal ist. Vorher festlegen: „Ich trinke nicht“ oder „Ich gehe nicht mit.“</div>
+      <div class="panel" id="party"><strong>Gedanke:</strong> Feiern mit weltlichen Freunden ist oft nicht nur ein Ort, sondern ein Sog: Umgang, Alkohol, Sprache, Moral und Medien kommen zusammen.</div>
+    </section>
+
+    <section class="card">
+      <h2>Die 4-Schritte-Strategie</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="badge">1</div>
+          <span class="big">✅</span>
+          <h3>Vorher entscheiden</h3>
+          <p>Mein Nein steht fest, bevor Druck, Reiz oder Gruppenzwang kommt.</p>
+        </div>
+        <div class="step">
+          <div class="badge">2</div>
+          <span class="big">🛡️</span>
+          <h3>Auslöser meiden</h3>
+          <p>Abstand von Menschen, Orten, Chats und Situationen, die mich runterziehen.</p>
+        </div>
+        <div class="step">
+          <div class="badge">3</div>
+          <span class="big">🗣️</span>
+          <h3>Kurz und klar Nein sagen</h3>
+          <p>Keine langen Erklärungen. Ein klares Nein schützt besser als ein unsicheres Vielleicht.</p>
+        </div>
+        <div class="step">
+          <div class="badge">4</div>
+          <span class="big">🌱</span>
+          <h3>Das Richtige stärken</h3>
+          <p>Gute Freunde, Versammlung, Gebet, Bibel und sinnvolle Beschäftigung machen innerlich stärker.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Wie echte Willenskraft wächst</h2>
+      <div class="willpower">
+        <div class="mini"><strong>1. Hinter die Fassade schauen</strong><p>Was macht es wirklich mit mir, wenn ich nachgebe?</p></div>
+        <div class="mini"><strong>2. Mein Warum stärken</strong><p>Ich will Jehova gefallen, frei bleiben und ein gutes Gewissen behalten.</p></div>
+        <div class="mini"><strong>3. Falsche Wünsche nicht füttern</strong><p>Was ich füttere, wird stärker. Was ich stoppe, wird schwächer.</p></div>
+        <div class="mini"><strong>4. Das Richtige lieben lernen</strong><p>Ruhe, sauberes Gewissen, gute Freunde und Nähe zu Jehova werden attraktiver.</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Standardsätze trainieren</h2>
+      <div class="phrase-box">
+        <div class="phrase">„Nein, ich mach das nicht.“</div>
+        <div class="phrase">„Ich geh heute nicht mit.“</div>
+        <div class="phrase">„Ich trinke nicht.“</div>
+        <div class="phrase">„Lass das, ich will das nicht.“</div>
+        <div class="phrase">„Ich bleibe heute zu Hause.“</div>
+        <div class="phrase">„Ich habe mich anders entschieden.“</div>
+      </div>
+      <p class="small-note">Tipp: Einen Satz auswählen und laut üben. Je einfacher der Satz, desto besser funktioniert er unter Druck.</p>
+    </section>
+
+    <section class="card">
+      <h2>3 Bibelgedanken</h2>
+      <div class="verses">
+        <div class="verse" tabindex="0">
+          <h3>1. Korinther 15:33</h3>
+          <p>„Schlechte Gesellschaft verdirbt nützliche Gewohnheiten.“</p>
+          <div class="full">Anwendung: Lukas muss nicht alle Menschen verurteilen, aber er darf klar erkennen, welcher Umgang ihn geistig schwächt.</div>
+        </div>
+        <div class="verse" tabindex="0">
+          <h3>Jakobus 1:14, 15</h3>
+          <p>Verlangen kann einen fortziehen und ködern.</p>
+          <div class="full">Anwendung: Versuchung ist oft ein Köder. Je länger Lukas falsche Wünsche füttert, desto stärker werden sie.</div>
+        </div>
+        <div class="verse" tabindex="0">
+          <h3>Philipper 4:8</h3>
+          <p>Mit dem beschäftigen, was wahr, gerecht, rein und liebenswert ist.</p>
+          <div class="full">Anwendung: Nicht nur Schlechtes wegnehmen, sondern den Kopf und das Herz mit Gutem füllen.</div>
+        </div>
+      </div>
+      <p class="small-note">Klicke auf eine Bibelstelle, um die kurze Anwendung ein- oder auszublenden.</p>
+    </section>
+
+    <section class="card">
+      <h2>7-Tage-Mini-Check</h2>
+      <p class="lead">Eine kleine, realistische Woche. Nicht Perfektion, sondern Richtung.</p>
+      <div class="checklist" id="checklist">
+        <label><input type="checkbox" /> Ich habe mein Nein für eine konkrete Versuchung vorher entschieden.</label>
+        <label><input type="checkbox" /> Ich habe eine riskante Situation bewusst gemieden.</label>
+        <label><input type="checkbox" /> Ich habe mindestens einmal kurz und klar Nein gesagt.</label>
+        <label><input type="checkbox" /> Ich habe einen schlechten Einfluss durch etwas Gutes ersetzt.</label>
+        <label><input type="checkbox" /> Ich habe gebetet, bevor es kritisch wurde.</label>
+        <label><input type="checkbox" /> Ich habe nach einem Fehler nicht aufgegeben, sondern neu angesetzt.</label>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+      <p class="small-note" id="progressText">0 von 6 Schritten markiert.</p>
+      <div class="actions">
+        <button id="resetBtn">Checkliste zurücksetzen</button>
+      </div>
+    </section>
+
+    <section class="mantra">
+      Merksatz: Willenskraft wächst, wenn du das Falsche klarer hasst und das Richtige klarer liebst.
+    </section>
+  </main>
+
+  <script>
+    const temptationCards = document.querySelectorAll('.temptation');
+    const panels = document.querySelectorAll('.panel');
+
+    temptationCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.target;
+        temptationCards.forEach(c => c.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('show'));
+        card.classList.add('active');
+        document.getElementById(id).classList.add('show');
+      });
+    });
+
+    document.querySelectorAll('.verse').forEach(v => {
+      v.addEventListener('click', () => v.classList.toggle('open'));
+      v.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          v.classList.toggle('open');
+        }
+      });
+    });
+
+    const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const progress = document.getElementById('progress');
+    const progressText = document.getElementById('progressText');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function updateProgress() {
+      const checked = [...checkboxes].filter(c => c.checked).length;
+      const total = checkboxes.length;
+      const pct = Math.round((checked / total) * 100);
+      progress.style.width = pct + '%';
+      progressText.textContent = checked + ' von ' + total + ' Schritten markiert.';
+    }
+
+    checkboxes.forEach(c => c.addEventListener('change', updateProgress));
+    resetBtn.addEventListener('click', () => {
+      checkboxes.forEach(c => c.checked = false);
+      updateProgress();
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
